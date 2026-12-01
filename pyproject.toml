@@ -6,13 +6,13 @@ members = ["packages/*"]
 
 [dependency-groups]
 dev = [
-    "pyrefly==1.4.1",
+    "pyrefly==1.5.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.5",
+    "ruff==0.17.6",
     "rust-just==1.59.0",
-    "ty==0.0.105",
-    "zizmor==1.32.0",
+    "ty==0.0.109",
+    "zizmor==1.33.1",
 ]
 
 [tool.ruff]
