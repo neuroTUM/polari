@@ -8,7 +8,10 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "numpy>=2.5.5",
     "polari-explore",
+    "pyqtgraph>=0.14.0",
+    "pyside6-essentials>=6.12.1",
 ]
 
 [project.scripts]

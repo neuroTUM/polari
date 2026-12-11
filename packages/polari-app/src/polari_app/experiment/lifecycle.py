@@ -13,6 +13,7 @@ from polari_app.experiment.models import (
     Comment,
     Experiment,
     ExperimentDetails,
+    ExperimentResults,
     Recording,
 )
 
@@ -59,6 +60,15 @@ def add_recording(
         recordings=(*experiment.recordings, recording),
         revision=experiment.revision + 1,
         updated_at=now,
+    )
+
+
+def set_results(
+    experiment: Experiment, results: ExperimentResults, now: dt.datetime
+) -> Experiment:
+    """Replace the results section. Bumps the revision."""
+    return replace(
+        experiment, results=results, revision=experiment.revision + 1, updated_at=now
     )
 
 

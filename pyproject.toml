@@ -1,2 +1,32 @@
 [tool.uv.workspace]
 members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "pyrefly==1.4.1",
+    "pytest==9.2.0",
+    "pytest-qt==4.5.0",
+    "ruff==0.17.5",
+    "ty==0.0.104",
+]
+
+# Tool settings follow upstream `main` (PR #3) so a later rebase stays simple.
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "PT"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.pyrefly]
+python-version = "3.14"
+project-includes = ["packages"]
+
+[tool.pytest]
+testpaths = ["packages/polari-app/tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+# pytest-qt: Qt binding to use. Tests also need QT_QPA_PLATFORM=offscreen
+# on machines without a display (set in packages/polari-app/tests/conftest.py).
+qt_api = "pyside6"
