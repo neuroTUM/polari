@@ -6,15 +6,20 @@ from polari_app.experiment.lifecycle import (
     mark_uploaded,
     new_experiment,
     revise,
+    set_results,
 )
 from polari_app.experiment.models import (
     SCHEMA_VERSION,
     Comment,
+    CueTaskPair,
     Experiment,
     ExperimentDetails,
+    ExperimentResults,
     FieldError,
     RawExperiment,
+    RawResults,
     Recording,
+    Severity,
 )
 from polari_app.experiment.serialization import (
     experiment_from_dict,
@@ -22,25 +27,45 @@ from polari_app.experiment.serialization import (
     experiment_to_dict,
     experiment_to_json,
 )
-from polari_app.experiment.validation import parse_form, validate
+from polari_app.experiment.validation import (
+    FormReport,
+    assess,
+    check_warnings,
+    format_date,
+    normalize_date_text,
+    parse_form,
+    validate,
+    validate_results,
+)
 
 __all__ = [
     "SCHEMA_VERSION",
     "Comment",
+    "CueTaskPair",
     "Experiment",
     "ExperimentDetails",
+    "ExperimentResults",
     "FieldError",
+    "FormReport",
     "RawExperiment",
+    "RawResults",
     "Recording",
+    "Severity",
     "add_comment",
     "add_recording",
+    "assess",
+    "check_warnings",
     "experiment_from_dict",
     "experiment_from_json",
     "experiment_to_dict",
     "experiment_to_json",
+    "format_date",
     "mark_uploaded",
     "new_experiment",
+    "normalize_date_text",
     "parse_form",
     "revise",
+    "set_results",
     "validate",
+    "validate_results",
 ]
